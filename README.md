@@ -1,0 +1,2 @@
+# HomeWizard
+Templates for Zabbix
