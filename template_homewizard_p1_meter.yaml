@@ -1,0 +1,365 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: 3dcd5bbe90534f9e8eb5c2d53756af63
+      name: Templates/Power
+  templates:
+    - uuid: a50db81bb5824a649959b3cf501c9eec
+      template: 'Homewizard P1 Meter'
+      name: 'Homewizard P1 Meter'
+      description: 'HomeWizard P1 Meter'
+      groups:
+        - name: Templates/Power
+      items:
+        - uuid: 3225bf8d6c114af6a6a7425d9019c938
+          name: 'Homewizard API P1 Data'
+          type: HTTP_AGENT
+          key: homewizard.api.p1.data
+          history: '0'
+          value_type: TEXT
+          trends: '0'
+          url: 'http://{HOST.IP}/api/v1/data'
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 419f8ce6a76c4f1fbc1cf85124a76f2f
+          name: 'Active Current L1'
+          type: DEPENDENT
+          key: homewizard.p1.activecurrentL1
+          delay: '0'
+          value_type: FLOAT
+          units: A
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_current_l1_a
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 1232f5e969a04199af32f1d6e8c47ab9
+          name: 'Active Current L2'
+          type: DEPENDENT
+          key: homewizard.p1.activecurrentL2
+          delay: '0'
+          value_type: FLOAT
+          units: A
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_current_l2_a
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 43dce4bfe9bc4974a7e44608919268d2
+          name: 'Active Current L3'
+          type: DEPENDENT
+          key: homewizard.p1.activecurrentL3
+          delay: '0'
+          value_type: FLOAT
+          units: A
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_current_l3_a
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 2002ed19c1d34c5f8792dfb555f047eb
+          name: 'Active Current Total'
+          type: DEPENDENT
+          key: homewizard.p1.activecurrent_total
+          delay: '0'
+          value_type: FLOAT
+          units: A
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_current_a
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 15b66e8895ea49999b30f155a9057deb
+          name: 'Active Power L1'
+          type: DEPENDENT
+          key: homewizard.p1.activepowerL1
+          delay: '0'
+          value_type: FLOAT
+          units: W
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_power_l1_w
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 96fa6913299d4fe49ae4030378d38d01
+          name: 'Active Power L2'
+          type: DEPENDENT
+          key: homewizard.p1.activepowerL2
+          delay: '0'
+          value_type: FLOAT
+          units: W
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_power_l2_w
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 3b025afe7d424bb28443a8e5fc4c5e09
+          name: 'Active Power L3'
+          type: DEPENDENT
+          key: homewizard.p1.activepowerL3
+          delay: '0'
+          value_type: FLOAT
+          units: W
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_power_l3_w
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: aaa287afc4044c9c85e5c8ff4d0f8c18
+          name: 'Export Power'
+          type: CALCULATED
+          key: homewizard.p1.export_w
+          value_type: FLOAT
+          units: W
+          params: 'min(last(//homewizard.p1.totalpower), 0)'
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 42d45df745294ec98b582a14daa76fc4
+          name: 'Import Power'
+          type: CALCULATED
+          key: homewizard.p1.import_w
+          units: W
+          params: 'max(last(//homewizard.p1.totalpower), 0)'
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 65c9504f75a542258d3760c283756af9
+          name: 'Long Power Fails'
+          type: DEPENDENT
+          key: homewizard.p1.longpowerfails
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.long_power_fail_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 2e5eae3232da4a7cb8a18296e03c9c67
+          name: 'Short Power Fails'
+          type: DEPENDENT
+          key: homewizard.p1.shortpowerfails
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.any_power_fail_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: cd022bb6c596492aa7b7e1be0facdce4
+          name: 'Active Power'
+          type: DEPENDENT
+          key: homewizard.p1.totalpower
+          delay: '0'
+          value_type: FLOAT
+          units: W
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_power_w
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: e73a858506284b7b938072eb019513a8
+          name: 'Mains Voltage L1'
+          type: DEPENDENT
+          key: homewizard.p1.voltageL1
+          delay: '0'
+          value_type: FLOAT
+          units: V
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_voltage_l1_v
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+          triggers:
+            - uuid: 737f7571ed6e4e57b4b85b42f9715f13
+              expression: 'min(/Homewizard P1 Meter/homewizard.p1.voltageL1,1m)>253'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'max(/Homewizard P1 Meter/homewizard.p1.voltageL1,1m)<251'
+              name: 'Netspanning L1 te hoog (> 253V)'
+              priority: AVERAGE
+              manual_close: 'YES'
+              tags:
+                - tag: sla
+                  value: iot
+        - uuid: bdac791a5b5a42fda01ae7b97eba9ec5
+          name: 'Mains Voltage L2'
+          type: DEPENDENT
+          key: homewizard.p1.voltageL2
+          delay: '0'
+          value_type: FLOAT
+          units: V
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_voltage_l2_v
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+          triggers:
+            - uuid: 05d24a82ae634bf2bb795a149cc88bc8
+              expression: 'min(/Homewizard P1 Meter/homewizard.p1.voltageL2,1m)>253'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'max(/Homewizard P1 Meter/homewizard.p1.voltageL2,1m)<251'
+              name: 'Netspanning L2 te hoog (> 253V)'
+              priority: AVERAGE
+              manual_close: 'YES'
+              tags:
+                - tag: sla
+                  value: iot
+        - uuid: 9f9e460b1e764a60bc3ebdfa74a0ef86
+          name: 'Mains Voltage L3'
+          type: DEPENDENT
+          key: homewizard.p1.voltageL3
+          delay: '0'
+          value_type: FLOAT
+          units: V
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_voltage_l3_v
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+          triggers:
+            - uuid: 346cf50fcf4a452083b80dd5e544d3fe
+              expression: 'min(/Homewizard P1 Meter/homewizard.p1.voltageL3,1m)>253'
+              recovery_mode: RECOVERY_EXPRESSION
+              recovery_expression: 'max(/Homewizard P1 Meter/homewizard.p1.voltageL3,1m)<251'
+              name: 'Netspanning L3 te hoog (> 253V)'
+              priority: AVERAGE
+              manual_close: 'YES'
+              tags:
+                - tag: sla
+                  value: iot
+        - uuid: 7ff6d6691ba4418595505357c30cea84
+          name: 'Voltage Swells L1'
+          type: DEPENDENT
+          key: homewizard.p1.voltageswellsL1
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.voltage_swell_l1_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: f726b6f85af4460987473c8d179a48f4
+          name: 'Voltage Swells L2'
+          type: DEPENDENT
+          key: homewizard.p1.voltageswellsL2
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.voltage_swell_l2_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 18a3be168fe74fb884fa3887e6a730bf
+          name: 'Voltage Swells L3'
+          type: DEPENDENT
+          key: homewizard.p1.voltageswellsL3
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.voltage_swell_l3_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+  graphs:
+    - uuid: ced084ad6eb94315b315e641208dc7bb
+      name: 'Active Power (Grid)'
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.totalpower
+    - uuid: 3f8a67225e0f48ffb4305bb9ff6fbad1
+      name: 'Energy Import/Eport'
+      graph_items:
+        - color: 0040FF
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.export_w
+        - sortorder: '1'
+          color: FF0000
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.import_w
+    - uuid: 84527724646e4238b6f57a2a6f149984
+      name: 'Voltage (L1/2/3)'
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.voltageL1
+        - sortorder: '1'
+          color: F63100
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.voltageL2
+        - sortorder: '2'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.voltageL3
