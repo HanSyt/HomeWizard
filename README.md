@@ -1,4 +1,4 @@
-# HomeWizard
+# HomeWizard Templates
 Templates for Zabbix
 
 Import these two templates into Zabbix
