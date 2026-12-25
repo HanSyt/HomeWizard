@@ -134,6 +134,21 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+        - uuid: c5d9aa3ca2ea4f8686b3c13ccfe6f9f6
+          name: 'Current Tariff'
+          type: DEPENDENT
+          key: homewizard.p1.current_tariff
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.active_tariff
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
         - uuid: aaa287afc4044c9c85e5c8ff4d0f8c18
           name: 'Export Power'
           type: CALCULATED
@@ -141,6 +156,23 @@ zabbix_export:
           value_type: FLOAT
           units: W
           params: 'min(last(//homewizard.p1.totalpower), 0)'
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 049c84b1a289482f93d03018913345f2
+          name: 'Total Natural Gas Import'
+          type: DEPENDENT
+          key: homewizard.p1.gas.total.m3
+          delay: '0'
+          value_type: FLOAT
+          units: '!m³'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.total_gas_m3
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: homewizard.api.p1.data
           tags:
             - tag: component
               value: homewizard
@@ -162,6 +194,41 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.long_power_fail_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: a416a03fcdcc438fa720eba8d148ca2a
+          name: 'Meter Model'
+          type: DEPENDENT
+          key: homewizard.p1.meter_model
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          inventory_link: TYPE
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.meter_model
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 31b534212a9f46f08af3fa1e5d99ed13
+          name: 'Meter SMR version'
+          type: DEPENDENT
+          key: homewizard.p1.meter_smr
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.smr_version
+              error_handler: DISCARD_VALUE
           master_item:
             key: homewizard.api.p1.data
           tags:
@@ -192,6 +259,102 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.active_power_w
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 072df98ab6074a3eb5963be1333e9592
+          name: 'Total Power Export'
+          type: DEPENDENT
+          key: homewizard.p1.total_power_export
+          delay: '0'
+          value_type: FLOAT
+          units: '!kWh'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.total_power_export_kwh
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 737ed092b7f04b1ca22f43d1dfc6b2c4
+          name: 'Total Power Export T1'
+          type: DEPENDENT
+          key: homewizard.p1.total_power_export_t1
+          delay: '0'
+          value_type: FLOAT
+          units: '!kWh'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.total_power_export_t1_kwh
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 9416b91ad1194a62a1bde801eb64d1f5
+          name: 'Total Power Export T2'
+          type: DEPENDENT
+          key: homewizard.p1.total_power_export_t2
+          delay: '0'
+          value_type: FLOAT
+          units: '!kWh'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.total_power_export_t2_kwh
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 436fd0b7f67948119671467bda57fe93
+          name: 'Total Power Import'
+          type: DEPENDENT
+          key: homewizard.p1.total_power_import
+          delay: '0'
+          value_type: FLOAT
+          units: '!kWh'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.total_power_import_kwh
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 5504b5ccb9284259b138e4c21305d3cd
+          name: 'Total Power Import T1'
+          type: DEPENDENT
+          key: homewizard.p1.total_power_import_t1
+          delay: '0'
+          value_type: FLOAT
+          units: '!kWh'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.total_power_import_t1_kwh
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 24e45ef8008641a583a4d455a1f0d07a
+          name: 'Total Power Import T2'
+          type: DEPENDENT
+          key: homewizard.p1.total_power_import_t2
+          delay: '0'
+          value_type: FLOAT
+          units: '!kWh'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.total_power_import_t2_kwh
           master_item:
             key: homewizard.api.p1.data
           tags:
@@ -278,6 +441,48 @@ zabbix_export:
               tags:
                 - tag: sla
                   value: iot
+        - uuid: 7202c13c20da4dbc9f04daee727a8a43
+          name: 'Voltage Sag L1'
+          type: DEPENDENT
+          key: homewizard.p1.voltagesagL1
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.voltage_sag_l1_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: dd2ce9d45fa942cf81ac30c6b8989d9e
+          name: 'Voltage Sag L2'
+          type: DEPENDENT
+          key: homewizard.p1.voltagesagL2
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.voltage_sag_l2_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: d063ba48ae73489db57f72ded708ea6a
+          name: 'Voltage Sag L3'
+          type: DEPENDENT
+          key: homewizard.p1.voltagesagL3
+          delay: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.voltage_sag_l3_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
         - uuid: 7ff6d6691ba4418595505357c30cea84
           name: 'Voltage Swells L1'
           type: DEPENDENT
@@ -320,6 +525,22 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+        - uuid: 257345aeb1a14419a3db129077c4a04e
+          name: 'Wifi Strength'
+          type: DEPENDENT
+          key: homewizard.p1.wifi_strength
+          delay: '0'
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.wifi_strength
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
   graphs:
     - uuid: ced084ad6eb94315b315e641208dc7bb
       name: 'Active Power (Grid)'
@@ -329,6 +550,24 @@ zabbix_export:
           item:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.totalpower
+        - sortorder: '1'
+          color: F63100
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.activepowerL1
+        - sortorder: '2'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.activepowerL2
+        - sortorder: '3'
+          color: F7941D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.activepowerL3
     - uuid: 3f8a67225e0f48ffb4305bb9ff6fbad1
       name: 'Energy Import/Eport'
       graph_items:
@@ -363,3 +602,12 @@ zabbix_export:
           item:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.voltageL3
+    - uuid: fcb6bf9a1bd145c5b9ca6db4dd603ddd
+      name: 'Wifi Strength'
+      ymin_type_1: FIXED
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.wifi_strength
