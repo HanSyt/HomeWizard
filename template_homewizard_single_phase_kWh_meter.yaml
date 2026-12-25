@@ -348,6 +348,21 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+        - uuid: 95bc54387b1142b091f566da37aa04b4
+          name: 'Wifi Strength'
+          type: DEPENDENT
+          key: homewizard.wifi_strength
+          delay: '0'
+          units: '%'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.wifi_strength
+          master_item:
+            key: homewizard.api.data
+          tags:
+            - tag: component
+              value: homewizard
   graphs:
     - uuid: beee4e602a704d5296f4911723605171
       name: Frequency
@@ -365,6 +380,24 @@ zabbix_export:
           item:
             host: 'Homewizard kWh Meter'
             key: homewizard.power
+        - sortorder: '1'
+          color: F63100
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard kWh Meter'
+            key: homewizard.power.l1
+        - sortorder: '2'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard kWh Meter'
+            key: homewizard.power.l2
+        - sortorder: '3'
+          color: F7941D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard kWh Meter'
+            key: homewizard.power.l3
     - uuid: ad5d3fedc012451bb0168544794ff6bc
       name: Voltage
       graph_items:
@@ -373,3 +406,30 @@ zabbix_export:
           item:
             host: 'Homewizard kWh Meter'
             key: homewizard.voltage
+        - sortorder: '1'
+          color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard kWh Meter'
+            key: homewizard.voltage.l1
+        - sortorder: '2'
+          color: BFFF00
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard kWh Meter'
+            key: homewizard.voltage.l2
+        - sortorder: '3'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard kWh Meter'
+            key: homewizard.voltage.l3
+    - uuid: 324233a184824a37a2ce2f59b9e7e230
+      name: 'Wifi Strength'
+      ymin_type_1: FIXED
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard kWh Meter'
+            key: homewizard.wifi_strength
