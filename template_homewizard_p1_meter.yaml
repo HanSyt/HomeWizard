@@ -139,6 +139,8 @@ zabbix_export:
           type: DEPENDENT
           key: homewizard.p1.current_tariff
           delay: '0'
+          valuemap:
+            name: Tariff
           preprocessing:
             - type: JSONPATH
               parameters:
@@ -159,8 +161,56 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+        - uuid: 6a0697a38eb2463f8255aecb2c72b43b
+          name: 'Natural Gas Import per Minute'
+          type: DEPENDENT
+          key: homewizard.p1.gas.rate_per_minute
+          delay: '0'
+          value_type: FLOAT
+          units: '!L/min'
+          preprocessing:
+            - type: CHANGE_PER_SECOND
+              parameters:
+                - ''
+            - type: MULTIPLIER
+              parameters:
+                - '60000'
+            - type: IN_RANGE
+              parameters:
+                - '0'
+                - '100'
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: homewizard.p1.gas.total.m3
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: a0ea04cb25ea49e7bd6a6dec8be57e3a
+          name: 'Natural Gas Import per Minute in m3/h'
+          type: DEPENDENT
+          key: homewizard.p1.gas.rate_per_minute_hour
+          delay: '0'
+          value_type: FLOAT
+          units: '!m³/h'
+          preprocessing:
+            - type: CHANGE_PER_SECOND
+              parameters:
+                - ''
+            - type: MULTIPLIER
+              parameters:
+                - '3600'
+            - type: IN_RANGE
+              parameters:
+                - '0'
+                - '5'
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: homewizard.p1.gas.total.m3
+          tags:
+            - tag: component
+              value: homewizard
         - uuid: 049c84b1a289482f93d03018913345f2
-          name: 'Total Natural Gas Import'
+          name: 'Natural Gas Import Total'
           type: DEPENDENT
           key: homewizard.p1.gas.total.m3
           delay: '0'
@@ -541,6 +591,836 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+      dashboards:
+        - uuid: 341e755e44d14bcc9be309e2d3122db6
+          name: 'Energy Import/Eport'
+          pages:
+            - name: Grid
+              widgets:
+                - type: tophosts
+                  name: 'Grid Voltage'
+                  width: '20'
+                  fields:
+                    - type: INTEGER
+                      name: columns.0.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.0.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.0.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.0.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.0.item
+                      value: 'Mains Voltage L1'
+                    - type: STRING
+                      name: columns.0.name
+                      value: 'L1 Volt'
+                    - type: INTEGER
+                      name: columns.1.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.1.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.1.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.1.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.1.item
+                      value: 'Mains Voltage L2'
+                    - type: STRING
+                      name: columns.1.name
+                      value: 'L2 Volt'
+                    - type: INTEGER
+                      name: columns.2.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.2.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.2.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.2.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.2.item
+                      value: 'Mains Voltage L3'
+                    - type: STRING
+                      name: columns.2.name
+                      value: 'L3 Volt'
+                    - type: STRING
+                      name: reference
+                      value: IVSAQ
+                - type: gauge
+                  name: 'Power L1'
+                  'y': '2'
+                  width: '14'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.activepowerL1
+                    - type: STRING
+                      name: max
+                      value: '3680'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: FFBF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '2300'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: graph
+                  name: 'Energy Import/Export'
+                  'y': '6'
+                  width: '56'
+                  height: '5'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        name: 'Energy Import/Eport'
+                    - type: STRING
+                      name: reference
+                      value: YKONU
+                - type: gauge
+                  name: 'Voltage L1'
+                  'y': '11'
+                  width: '14'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.voltageL1
+                    - type: STRING
+                      name: max
+                      value: '280'
+                    - type: STRING
+                      name: min
+                      value: '180'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '180'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '206'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '215'
+                    - type: STRING
+                      name: thresholds.3.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.3.threshold
+                      value: '245'
+                    - type: STRING
+                      name: thresholds.4.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.4.threshold
+                      value: '253'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: graph
+                  name: 'Energy Import/Export'
+                  'y': '15'
+                  width: '56'
+                  height: '5'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        name: 'Voltage (L1/2/3)'
+                    - type: STRING
+                      name: reference
+                      value: RUJVR
+                - type: gauge
+                  name: 'Power L2'
+                  x: '14'
+                  'y': '2'
+                  width: '14'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.activepowerL2
+                    - type: STRING
+                      name: max
+                      value: '3680'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: FFBF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '2300'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: gauge
+                  name: 'Voltage L2'
+                  x: '14'
+                  'y': '11'
+                  width: '14'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.voltageL2
+                    - type: STRING
+                      name: max
+                      value: '280'
+                    - type: STRING
+                      name: min
+                      value: '180'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '180'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '206'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '215'
+                    - type: STRING
+                      name: thresholds.3.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.3.threshold
+                      value: '245'
+                    - type: STRING
+                      name: thresholds.4.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.4.threshold
+                      value: '253'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: tophosts
+                  name: 'Acive Power (Grid)'
+                  x: '20'
+                  width: '22'
+                  fields:
+                    - type: INTEGER
+                      name: columns.0.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.0.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.0.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.0.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.0.item
+                      value: 'Active Power L1'
+                    - type: STRING
+                      name: columns.0.name
+                      value: 'L1 Power'
+                    - type: INTEGER
+                      name: columns.1.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.1.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.1.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.1.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.1.item
+                      value: 'Active Power L2'
+                    - type: STRING
+                      name: columns.1.name
+                      value: 'L2 Power'
+                    - type: INTEGER
+                      name: columns.2.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.2.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.2.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.2.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.2.item
+                      value: 'Active Power L3'
+                    - type: STRING
+                      name: columns.2.name
+                      value: 'L3 Power'
+                    - type: INTEGER
+                      name: columns.3.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.3.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.3.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.3.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.3.item
+                      value: 'Current Tariff'
+                    - type: STRING
+                      name: columns.3.name
+                      value: Tariff
+                    - type: STRING
+                      name: reference
+                      value: VJHXY
+                - type: gauge
+                  name: 'Power L3'
+                  x: '28'
+                  'y': '2'
+                  width: '14'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.activepowerL3
+                    - type: STRING
+                      name: max
+                      value: '3680'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: FFBF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '2300'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: gauge
+                  name: 'Voltage L3'
+                  x: '28'
+                  'y': '11'
+                  width: '14'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.voltageL3
+                    - type: STRING
+                      name: max
+                      value: '280'
+                    - type: STRING
+                      name: min
+                      value: '180'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '180'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '206'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '215'
+                    - type: STRING
+                      name: thresholds.3.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.3.threshold
+                      value: '245'
+                    - type: STRING
+                      name: thresholds.4.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.4.threshold
+                      value: '253'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: gauge
+                  name: 'Power Total'
+                  x: '42'
+                  'y': '2'
+                  width: '14'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '0'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.totalpower
+                    - type: STRING
+                      name: max
+                      value: '11200'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: FFBF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '7360'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '10000'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+            - name: Gas
+              widgets:
+                - type: tophosts
+                  name: 'P1 Meter Data'
+                  width: '15'
+                  fields:
+                    - type: INTEGER
+                      name: columns.0.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.0.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.0.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.0.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.0.item
+                      value: 'Meter Model'
+                    - type: STRING
+                      name: columns.0.name
+                      value: 'Meter Model'
+                    - type: INTEGER
+                      name: columns.1.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.1.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.1.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.decimal_places
+                      value: '2'
+                    - type: INTEGER
+                      name: columns.1.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.1.item
+                      value: 'Meter SMR version'
+                    - type: STRING
+                      name: columns.1.name
+                      value: 'SMR Ver'
+                    - type: STRING
+                      name: reference
+                      value: LELWM
+                - type: gauge
+                  name: 'Gas Usage l/min'
+                  'y': '2'
+                  width: '15'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '1'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.gas.rate_per_minute
+                    - type: STRING
+                      name: max
+                      value: '100'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: scale_decimal_places
+                      value: '1'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: 0040FF
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: BFFF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '50'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF4000
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '80'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: graph
+                  name: 'Gas Usage'
+                  'y': '6'
+                  width: '44'
+                  height: '5'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        name: 'Gas usage'
+                    - type: STRING
+                      name: reference
+                      value: XXMHL
+                - type: gauge
+                  name: 'Gas Usage m3/h'
+                  x: '15'
+                  'y': '2'
+                  width: '15'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '1'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.gas.rate_per_minute_hour
+                    - type: STRING
+                      name: max
+                      value: '5'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: scale_decimal_places
+                      value: '1'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: 0040FF
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: BFFF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '1'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF4000
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '3'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+      valuemaps:
+        - uuid: 588258a68fb64ecbb525d5f9a1bc8a57
+          name: Tariff
+          mappings:
+            - value: '1'
+              newvalue: LOW
+            - value: '2'
+              newvalue: HIGH
   graphs:
     - uuid: ced084ad6eb94315b315e641208dc7bb
       name: 'Active Power (Grid)'
@@ -582,6 +1462,63 @@ zabbix_export:
           item:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.import_w
+    - uuid: e077a547464c428683ed32d98558c930
+      name: 'Gas usage'
+      ymin_type_1: FIXED
+      graph_items:
+        - drawtype: FILLED_REGION
+          color: FF0000
+          calc_fnc: MAX
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.gas.rate_per_minute
+        - sortorder: '1'
+          color: 4000FF
+          yaxisside: RIGHT
+          calc_fnc: MAX
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.gas.rate_per_minute_hour
+    - uuid: 1542605fc35b4f758faff934d92bc399
+      name: 'Power export'
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.total_power_export
+        - sortorder: '1'
+          color: F63100
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.total_power_export_t1
+        - sortorder: '2'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.total_power_export_t2
+    - uuid: b99630f05a5a4c3190bf3cb4e3f7bdec
+      name: 'Power import'
+      graph_items:
+        - color: 199C0D
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.total_power_import
+        - sortorder: '1'
+          color: F63100
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.total_power_import_t1
+        - sortorder: '2'
+          color: 2774A4
+          calc_fnc: ALL
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.total_power_import_t2
     - uuid: 84527724646e4238b6f57a2a6f149984
       name: 'Voltage (L1/2/3)'
       graph_items:
