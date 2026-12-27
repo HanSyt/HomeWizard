@@ -151,6 +151,16 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+        - uuid: 9589ca4d54da4ceb82cc7c90a5b7b8fe
+          name: 'Export Power Today'
+          type: CALCULATED
+          key: homewizard.p1.export.today
+          value_type: FLOAT
+          units: '!kWh'
+          params: 'last(//homewizard.p1.total_power_export) - last(//homewizard.p1.total_power_export, #1:now/d)'
+          tags:
+            - tag: component
+              value: homewizard
         - uuid: aaa287afc4044c9c85e5c8ff4d0f8c18
           name: 'Export Power'
           type: CALCULATED
@@ -234,6 +244,16 @@ zabbix_export:
               error_handler: DISCARD_VALUE
           master_item:
             key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 576fd22ec74249c9be1ec9e2d2a9a9d0
+          name: 'Import Power Today'
+          type: CALCULATED
+          key: homewizard.p1.import.today
+          value_type: FLOAT
+          units: '!kWh'
+          params: 'last(//homewizard.p1.total_power_import) - last(//homewizard.p1.total_power_import, #1:now/d)'
           tags:
             - tag: component
               value: homewizard
@@ -814,8 +834,8 @@ zabbix_export:
                 - type: gauge
                   name: 'Power L1'
                   'y': '2'
-                  width: '14'
-                  height: '4'
+                  width: '12'
+                  height: '3'
                   fields:
                     - type: INTEGER
                       name: decimal_places
@@ -869,8 +889,8 @@ zabbix_export:
                       value: '1'
                 - type: graph
                   name: 'Energy Import/Export'
-                  'y': '6'
-                  width: '56'
+                  'y': '5'
+                  width: '60'
                   height: '5'
                   fields:
                     - type: GRAPH
@@ -883,9 +903,9 @@ zabbix_export:
                       value: YKONU
                 - type: gauge
                   name: 'Voltage L1'
-                  'y': '11'
-                  width: '14'
-                  height: '4'
+                  'y': '10'
+                  width: '12'
+                  height: '3'
                   fields:
                     - type: INTEGER
                       name: decimal_places
@@ -951,8 +971,8 @@ zabbix_export:
                       value: '1'
                 - type: graph
                   name: 'Energy Import/Export'
-                  'y': '15'
-                  width: '56'
+                  'y': '13'
+                  width: '60'
                   height: '5'
                   fields:
                     - type: GRAPH
@@ -965,8 +985,8 @@ zabbix_export:
                       value: RUJVR
                 - type: graph
                   name: 'Wifi Strength'
-                  'y': '20'
-                  width: '56'
+                  'y': '18'
+                  width: '60'
                   height: '5'
                   fields:
                     - type: GRAPH
@@ -978,7 +998,7 @@ zabbix_export:
                       name: reference
                       value: DQAPH
                 - type: tophosts
-                  name: 'Acive Power (Grid)'
+                  name: 'Active Power (Grid)'
                   x: '12'
                   width: '22'
                   fields:
@@ -1257,10 +1277,10 @@ zabbix_export:
                       value: VJHXY
                 - type: gauge
                   name: 'Power L2'
-                  x: '14'
+                  x: '12'
                   'y': '2'
-                  width: '14'
-                  height: '4'
+                  width: '12'
+                  height: '3'
                   fields:
                     - type: INTEGER
                       name: decimal_places
@@ -1314,10 +1334,10 @@ zabbix_export:
                       value: '1'
                 - type: gauge
                   name: 'Voltage L2'
-                  x: '14'
-                  'y': '11'
-                  width: '14'
-                  height: '4'
+                  x: '12'
+                  'y': '10'
+                  width: '12'
+                  height: '3'
                   fields:
                     - type: INTEGER
                       name: decimal_places
@@ -1383,10 +1403,10 @@ zabbix_export:
                       value: '1'
                 - type: gauge
                   name: 'Power L3'
-                  x: '28'
+                  x: '24'
                   'y': '2'
-                  width: '14'
-                  height: '4'
+                  width: '12'
+                  height: '3'
                   fields:
                     - type: INTEGER
                       name: decimal_places
@@ -1440,10 +1460,10 @@ zabbix_export:
                       value: '1'
                 - type: gauge
                   name: 'Voltage L3'
-                  x: '28'
-                  'y': '11'
-                  width: '14'
-                  height: '4'
+                  x: '24'
+                  'y': '10'
+                  width: '12'
+                  height: '3'
                   fields:
                     - type: INTEGER
                       name: decimal_places
@@ -1510,7 +1530,7 @@ zabbix_export:
                 - type: tophosts
                   name: 'Grid Meter ID'
                   x: '34'
-                  width: '22'
+                  width: '26'
                   fields:
                     - type: INTEGER
                       name: columns.0.aggregate_function
@@ -1612,26 +1632,23 @@ zabbix_export:
                       name: reference
                       value: BGUSY
                 - type: gauge
-                  name: 'Power Total'
-                  x: '42'
+                  name: 'Power Import Today'
+                  x: '36'
                   'y': '2'
-                  width: '14'
-                  height: '4'
+                  width: '12'
+                  height: '3'
                   fields:
-                    - type: INTEGER
-                      name: decimal_places
-                      value: '1'
                     - type: ITEM
                       name: itemid.0
                       value:
                         host: 'Homewizard P1 Meter'
-                        key: homewizard.p1.totalpower
+                        key: homewizard.p1.import.today
                     - type: STRING
                       name: max
-                      value: '11200'
+                      value: '16'
                     - type: STRING
                       name: min
-                      value: '-3680'
+                      value: '0'
                     - type: INTEGER
                       name: show.0
                       value: '2'
@@ -1646,28 +1663,88 @@ zabbix_export:
                       value: '5'
                     - type: STRING
                       name: thresholds.0.color
-                      value: 0040FF
-                    - type: STRING
-                      name: thresholds.0.threshold
-                      value: '-3680'
-                    - type: STRING
-                      name: thresholds.1.color
                       value: '008000'
                     - type: STRING
-                      name: thresholds.1.threshold
+                      name: thresholds.0.threshold
                       value: '0'
                     - type: STRING
-                      name: thresholds.2.color
+                      name: thresholds.1.color
                       value: FFBF00
                     - type: STRING
+                      name: thresholds.1.threshold
+                      value: '7.36'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF0000
+                    - type: STRING
                       name: thresholds.2.threshold
-                      value: '7360'
+                      value: '10'
                     - type: STRING
                       name: thresholds.3.color
                       value: FF0000
                     - type: STRING
                       name: thresholds.3.threshold
-                      value: '10000'
+                      value: '13'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: gauge
+                  name: 'Power Export Today'
+                  x: '48'
+                  'y': '2'
+                  width: '12'
+                  height: '3'
+                  fields:
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.export.today
+                    - type: STRING
+                      name: max
+                      value: '25'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: 0040FF
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '2.3'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '9.2'
+                    - type: STRING
+                      name: thresholds.3.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.3.threshold
+                      value: '13.8'
                     - type: INTEGER
                       name: th_show_arc
                       value: '1'
@@ -1782,8 +1859,8 @@ zabbix_export:
                 - type: gauge
                   name: 'Gas Usage l/min'
                   'y': '2'
-                  width: '15'
-                  height: '4'
+                  width: '13'
+                  height: '3'
                   fields:
                     - type: INTEGER
                       name: decimal_places
@@ -1840,8 +1917,8 @@ zabbix_export:
                       value: '1'
                 - type: graph
                   name: 'Gas Usage'
-                  'y': '6'
-                  width: '45'
+                  'y': '5'
+                  width: '60'
                   height: '5'
                   fields:
                     - type: GRAPH
@@ -1852,6 +1929,66 @@ zabbix_export:
                     - type: STRING
                       name: reference
                       value: XXMHL
+                - type: gauge
+                  name: 'Gas Usage m3/h'
+                  x: '13'
+                  'y': '2'
+                  width: '12'
+                  height: '3'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '1'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.gas.rate_per_minute_hour
+                    - type: STRING
+                      name: max
+                      value: '5'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: scale_decimal_places
+                      value: '1'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: 0040FF
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: BFFF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '1'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF4000
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '3'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
                 - type: tophosts
                   name: 'P1 Meter Data'
                   x: '15'
@@ -1957,75 +2094,12 @@ zabbix_export:
                       name: reference
                       value: LELWM
                 - type: gauge
-                  name: 'Gas Usage m3/h'
-                  x: '15'
-                  'y': '2'
-                  width: '15'
-                  height: '4'
-                  fields:
-                    - type: INTEGER
-                      name: decimal_places
-                      value: '1'
-                    - type: ITEM
-                      name: itemid.0
-                      value:
-                        host: 'Homewizard P1 Meter'
-                        key: homewizard.p1.gas.rate_per_minute_hour
-                    - type: STRING
-                      name: max
-                      value: '5'
-                    - type: STRING
-                      name: min
-                      value: '0'
-                    - type: INTEGER
-                      name: scale_decimal_places
-                      value: '1'
-                    - type: INTEGER
-                      name: show.0
-                      value: '2'
-                    - type: INTEGER
-                      name: show.1
-                      value: '3'
-                    - type: INTEGER
-                      name: show.2
-                      value: '4'
-                    - type: INTEGER
-                      name: show.3
-                      value: '5'
-                    - type: STRING
-                      name: thresholds.0.color
-                      value: 0040FF
-                    - type: STRING
-                      name: thresholds.0.threshold
-                      value: '0'
-                    - type: STRING
-                      name: thresholds.1.color
-                      value: BFFF00
-                    - type: STRING
-                      name: thresholds.1.threshold
-                      value: '1'
-                    - type: STRING
-                      name: thresholds.2.color
-                      value: FF4000
-                    - type: STRING
-                      name: thresholds.2.threshold
-                      value: '3'
-                    - type: INTEGER
-                      name: th_show_arc
-                      value: '1'
-                    - type: INTEGER
-                      name: th_show_labels
-                      value: '1'
-                - type: gauge
                   name: 'Gas Import Today'
-                  x: '30'
+                  x: '25'
                   'y': '2'
-                  width: '15'
-                  height: '4'
+                  width: '13'
+                  height: '3'
                   fields:
-                    - type: INTEGER
-                      name: decimal_places
-                      value: '1'
                     - type: ITEM
                       name: itemid.0
                       value:
