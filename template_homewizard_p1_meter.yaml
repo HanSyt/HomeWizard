@@ -209,6 +209,17 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+        - uuid: 51b91d17fee141f69d2759d3e422911f
+          name: 'Natural Gas Import Today'
+          type: CALCULATED
+          key: homewizard.p1.gas.today
+          delay: 5m
+          value_type: FLOAT
+          units: '!m³'
+          params: 'last(//homewizard.p1.gas.total.m3) - last(//homewizard.p1.gas.total.m3, #1:now/d)'
+          tags:
+            - tag: component
+              value: homewizard
         - uuid: 049c84b1a289482f93d03018913345f2
           name: 'Natural Gas Import Total'
           type: DEPENDENT
@@ -244,6 +255,40 @@ zabbix_export:
             - type: JSONPATH
               parameters:
                 - $.long_power_fail_count
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 2820123d3957483f91ceafb43b077b1e
+          name: 'Meter Gas ID'
+          type: DEPENDENT
+          key: homewizard.p1.meter_gasid
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.gas_unique_id
+              error_handler: DISCARD_VALUE
+          master_item:
+            key: homewizard.api.p1.data
+          tags:
+            - tag: component
+              value: homewizard
+        - uuid: 7331ceac303e41eda646fa193e504ede
+          name: 'Meter Grid ID'
+          type: DEPENDENT
+          key: homewizard.p1.meter_gridid
+          delay: '0'
+          value_type: TEXT
+          trends: '0'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - $.unique_id
+              error_handler: DISCARD_VALUE
           master_item:
             key: homewizard.api.p1.data
           tags:
@@ -593,13 +638,13 @@ zabbix_export:
               value: homewizard
       dashboards:
         - uuid: 341e755e44d14bcc9be309e2d3122db6
-          name: 'Energy Import/Eport'
+          name: 'Energy Import/Export'
           pages:
             - name: Grid
               widgets:
                 - type: tophosts
                   name: 'Grid Voltage'
-                  width: '20'
+                  width: '14'
                   fields:
                     - type: INTEGER
                       name: columns.0.aggregate_function
@@ -822,6 +867,124 @@ zabbix_export:
                     - type: STRING
                       name: reference
                       value: RUJVR
+                - type: graph
+                  name: 'Wifi Strength'
+                  'y': '20'
+                  width: '56'
+                  height: '5'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        name: 'Wifi Strength'
+                    - type: STRING
+                      name: reference
+                      value: DQAPH
+                - type: tophosts
+                  name: 'Acive Power (Grid)'
+                  x: '14'
+                  width: '20'
+                  fields:
+                    - type: INTEGER
+                      name: columns.0.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.0.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.0.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.0.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.0.item
+                      value: 'Active Power L1'
+                    - type: STRING
+                      name: columns.0.name
+                      value: 'L1 Power'
+                    - type: INTEGER
+                      name: columns.1.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.1.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.1.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.1.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.1.item
+                      value: 'Active Power L2'
+                    - type: STRING
+                      name: columns.1.name
+                      value: 'L2 Power'
+                    - type: INTEGER
+                      name: columns.2.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.2.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.2.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.2.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.2.item
+                      value: 'Active Power L3'
+                    - type: STRING
+                      name: columns.2.name
+                      value: 'L3 Power'
+                    - type: INTEGER
+                      name: columns.3.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.3.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.3.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.3.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.3.item
+                      value: 'Current Tariff'
+                    - type: STRING
+                      name: columns.3.name
+                      value: Tariff
+                    - type: STRING
+                      name: reference
+                      value: VJHXY
                 - type: gauge
                   name: 'Power L2'
                   x: '14'
@@ -942,110 +1105,6 @@ zabbix_export:
                     - type: INTEGER
                       name: th_show_labels
                       value: '1'
-                - type: tophosts
-                  name: 'Acive Power (Grid)'
-                  x: '20'
-                  width: '22'
-                  fields:
-                    - type: INTEGER
-                      name: columns.0.aggregate_function
-                      value: '0'
-                    - type: STRING
-                      name: columns.0.base_color
-                      value: ''
-                    - type: INTEGER
-                      name: columns.0.data
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.0.decimal_places
-                      value: '0'
-                    - type: INTEGER
-                      name: columns.0.display
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.0.history
-                      value: '1'
-                    - type: STRING
-                      name: columns.0.item
-                      value: 'Active Power L1'
-                    - type: STRING
-                      name: columns.0.name
-                      value: 'L1 Power'
-                    - type: INTEGER
-                      name: columns.1.aggregate_function
-                      value: '0'
-                    - type: STRING
-                      name: columns.1.base_color
-                      value: ''
-                    - type: INTEGER
-                      name: columns.1.data
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.1.decimal_places
-                      value: '0'
-                    - type: INTEGER
-                      name: columns.1.display
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.1.history
-                      value: '1'
-                    - type: STRING
-                      name: columns.1.item
-                      value: 'Active Power L2'
-                    - type: STRING
-                      name: columns.1.name
-                      value: 'L2 Power'
-                    - type: INTEGER
-                      name: columns.2.aggregate_function
-                      value: '0'
-                    - type: STRING
-                      name: columns.2.base_color
-                      value: ''
-                    - type: INTEGER
-                      name: columns.2.data
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.2.decimal_places
-                      value: '0'
-                    - type: INTEGER
-                      name: columns.2.display
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.2.history
-                      value: '1'
-                    - type: STRING
-                      name: columns.2.item
-                      value: 'Active Power L3'
-                    - type: STRING
-                      name: columns.2.name
-                      value: 'L3 Power'
-                    - type: INTEGER
-                      name: columns.3.aggregate_function
-                      value: '0'
-                    - type: STRING
-                      name: columns.3.base_color
-                      value: ''
-                    - type: INTEGER
-                      name: columns.3.data
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.3.decimal_places
-                      value: '0'
-                    - type: INTEGER
-                      name: columns.3.display
-                      value: '1'
-                    - type: INTEGER
-                      name: columns.3.history
-                      value: '1'
-                    - type: STRING
-                      name: columns.3.item
-                      value: 'Current Tariff'
-                    - type: STRING
-                      name: columns.3.name
-                      value: Tariff
-                    - type: STRING
-                      name: reference
-                      value: VJHXY
                 - type: gauge
                   name: 'Power L3'
                   x: '28'
@@ -1166,6 +1225,110 @@ zabbix_export:
                     - type: INTEGER
                       name: th_show_labels
                       value: '1'
+                - type: tophosts
+                  name: 'Grid Meter ID'
+                  x: '34'
+                  width: '22'
+                  fields:
+                    - type: INTEGER
+                      name: columns.0.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.0.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.0.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.decimal_places
+                      value: '2'
+                    - type: INTEGER
+                      name: columns.0.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.0.item
+                      value: 'Meter Model'
+                    - type: STRING
+                      name: columns.0.name
+                      value: Model
+                    - type: INTEGER
+                      name: columns.1.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.1.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.1.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.1.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.1.item
+                      value: 'Meter SMR version'
+                    - type: STRING
+                      name: columns.1.name
+                      value: 'SMR ver'
+                    - type: INTEGER
+                      name: columns.2.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.2.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.2.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.2.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.2.item
+                      value: 'Meter Grid ID'
+                    - type: STRING
+                      name: columns.2.name
+                      value: 'Meter ID'
+                    - type: INTEGER
+                      name: columns.3.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.3.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.3.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.3.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.3.item
+                      value: 'Wifi Strength'
+                    - type: STRING
+                      name: columns.3.name
+                      value: Wifi
+                    - type: STRING
+                      name: reference
+                      value: BGUSY
                 - type: gauge
                   name: 'Power Total'
                   x: '42'
@@ -1227,7 +1390,7 @@ zabbix_export:
               widgets:
                 - type: tophosts
                   name: 'P1 Meter Data'
-                  width: '15'
+                  width: '23'
                   fields:
                     - type: INTEGER
                       name: columns.0.aggregate_function
@@ -1264,7 +1427,7 @@ zabbix_export:
                       value: '1'
                     - type: INTEGER
                       name: columns.1.decimal_places
-                      value: '2'
+                      value: '0'
                     - type: INTEGER
                       name: columns.1.display
                       value: '1'
@@ -1277,6 +1440,54 @@ zabbix_export:
                     - type: STRING
                       name: columns.1.name
                       value: 'SMR Ver'
+                    - type: INTEGER
+                      name: columns.2.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.2.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.2.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.2.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.2.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.2.item
+                      value: 'Meter Gas ID'
+                    - type: STRING
+                      name: columns.2.name
+                      value: 'Meter Gas ID'
+                    - type: INTEGER
+                      name: columns.3.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.3.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.3.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.3.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.3.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.3.item
+                      value: 'Wifi Strength'
+                    - type: STRING
+                      name: columns.3.name
+                      value: Wifi
                     - type: STRING
                       name: reference
                       value: LELWM
@@ -1342,7 +1553,7 @@ zabbix_export:
                 - type: graph
                   name: 'Gas Usage'
                   'y': '6'
-                  width: '44'
+                  width: '45'
                   height: '5'
                   fields:
                     - type: GRAPH
@@ -1407,6 +1618,72 @@ zabbix_export:
                     - type: STRING
                       name: thresholds.2.threshold
                       value: '3'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: gauge
+                  name: 'Gas Import Today'
+                  x: '30'
+                  'y': '2'
+                  width: '15'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '1'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.gas.today
+                    - type: STRING
+                      name: max
+                      value: '10'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: scale_decimal_places
+                      value: '1'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: '008000'
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: BFFF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '3'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF8000
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '6'
+                    - type: STRING
+                      name: thresholds.3.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.3.threshold
+                      value: '9'
                     - type: INTEGER
                       name: th_show_arc
                       value: '1'
@@ -1479,6 +1756,13 @@ zabbix_export:
           item:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.gas.rate_per_minute_hour
+        - sortorder: '2'
+          color: FFFF00
+          yaxisside: RIGHT
+          calc_fnc: MAX
+          item:
+            host: 'Homewizard P1 Meter'
+            key: homewizard.p1.gas.today
     - uuid: 1542605fc35b4f758faff934d92bc399
       name: 'Power export'
       graph_items:
