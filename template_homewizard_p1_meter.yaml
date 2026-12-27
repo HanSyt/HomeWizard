@@ -161,6 +161,16 @@ zabbix_export:
           tags:
             - tag: component
               value: homewizard
+        - uuid: 353a85cbc4604493a38b128723f4f0d0
+          name: 'Export Power Today (Negative)'
+          type: CALCULATED
+          key: homewizard.p1.export_today.neg
+          value_type: FLOAT
+          units: '!kWh'
+          params: '-1 * last(//homewizard.p1.export.today)'
+          tags:
+            - tag: component
+              value: homewizard
         - uuid: aaa287afc4044c9c85e5c8ff4d0f8c18
           name: 'Export Power'
           type: CALCULATED
@@ -897,7 +907,7 @@ zabbix_export:
                       name: graphid.0
                       value:
                         host: 'Homewizard P1 Meter'
-                        name: 'Energy Import/Eport'
+                        name: 'Energy Import/Export'
                     - type: STRING
                       name: reference
                       value: YKONU
@@ -2246,30 +2256,30 @@ zabbix_export:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.activepowerL3
     - uuid: 3f8a67225e0f48ffb4305bb9ff6fbad1
-      name: 'Energy Import/Eport'
+      name: 'Energy Import/Export'
       graph_items:
         - color: 0040FF
-          calc_fnc: ALL
+          calc_fnc: MIN
           item:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.export_w
         - sortorder: '1'
           color: FF0000
-          calc_fnc: ALL
+          calc_fnc: MAX
           item:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.import_w
         - sortorder: '2'
           color: 0080FF
           yaxisside: RIGHT
-          calc_fnc: ALL
+          calc_fnc: MIN
           item:
             host: 'Homewizard P1 Meter'
-            key: homewizard.p1.export.today
+            key: homewizard.p1.export_today.neg
         - sortorder: '3'
           color: 80FF00
           yaxisside: RIGHT
-          calc_fnc: ALL
+          calc_fnc: MAX
           item:
             host: 'Homewizard P1 Meter'
             key: homewizard.p1.import.today
