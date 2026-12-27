@@ -644,7 +644,7 @@ zabbix_export:
               widgets:
                 - type: tophosts
                   name: 'Grid Voltage'
-                  width: '14'
+                  width: '12'
                   fields:
                     - type: INTEGER
                       name: columns.0.aggregate_function
@@ -719,6 +719,96 @@ zabbix_export:
                       name: columns.2.name
                       value: 'L3 Volt'
                     - type: STRING
+                      name: columnsthresholds.0.color.0
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.0.color.1
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.0.color.2
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.0.color.3
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.0.color.4
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.0
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.1
+                      value: '206'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.2
+                      value: '215'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.3
+                      value: '245'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.4
+                      value: '253'
+                    - type: STRING
+                      name: columnsthresholds.1.color.0
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.1.color.1
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.1.color.2
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.1.color.3
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.1.color.4
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.0
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.1
+                      value: '206'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.2
+                      value: '215'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.3
+                      value: '245'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.4
+                      value: '253'
+                    - type: STRING
+                      name: columnsthresholds.2.color.0
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.2.color.1
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.2.color.2
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.2.color.3
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.2.color.4
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.0
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.1
+                      value: '206'
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.2
+                      value: '215'
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.3
+                      value: '245'
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.4
+                      value: '253'
+                    - type: STRING
                       name: reference
                       value: IVSAQ
                 - type: gauge
@@ -729,7 +819,7 @@ zabbix_export:
                   fields:
                     - type: INTEGER
                       name: decimal_places
-                      value: '0'
+                      value: '1'
                     - type: ITEM
                       name: itemid.0
                       value:
@@ -740,7 +830,7 @@ zabbix_export:
                       value: '3680'
                     - type: STRING
                       name: min
-                      value: '0'
+                      value: '-2300'
                     - type: INTEGER
                       name: show.0
                       value: '2'
@@ -755,15 +845,21 @@ zabbix_export:
                       value: '5'
                     - type: STRING
                       name: thresholds.0.color
-                      value: '008000'
+                      value: 0040FF
                     - type: STRING
                       name: thresholds.0.threshold
-                      value: '0'
+                      value: '-2300'
                     - type: STRING
                       name: thresholds.1.color
-                      value: FFBF00
+                      value: '008000'
                     - type: STRING
                       name: thresholds.1.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FFBF00
+                    - type: STRING
+                      name: thresholds.2.threshold
                       value: '2300'
                     - type: INTEGER
                       name: th_show_arc
@@ -883,8 +979,8 @@ zabbix_export:
                       value: DQAPH
                 - type: tophosts
                   name: 'Acive Power (Grid)'
-                  x: '14'
-                  width: '20'
+                  x: '12'
+                  width: '22'
                   fields:
                     - type: INTEGER
                       name: columns.0.aggregate_function
@@ -969,7 +1065,7 @@ zabbix_export:
                       value: '1'
                     - type: INTEGER
                       name: columns.3.decimal_places
-                      value: '0'
+                      value: '1'
                     - type: INTEGER
                       name: columns.3.display
                       value: '1'
@@ -978,10 +1074,184 @@ zabbix_export:
                       value: '1'
                     - type: STRING
                       name: columns.3.item
-                      value: 'Current Tariff'
+                      value: 'Import Power'
                     - type: STRING
                       name: columns.3.name
+                      value: 'Power imp'
+                    - type: INTEGER
+                      name: columns.4.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.4.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.4.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.4.decimal_places
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.4.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.4.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.4.item
+                      value: 'Export Power'
+                    - type: STRING
+                      name: columns.4.name
+                      value: 'Power exp'
+                    - type: INTEGER
+                      name: columns.5.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.5.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.5.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.5.decimal_places
+                      value: '0'
+                    - type: INTEGER
+                      name: columns.5.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.5.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.5.item
+                      value: 'Current Tariff'
+                    - type: STRING
+                      name: columns.5.name
                       value: Tariff
+                    - type: STRING
+                      name: columnsthresholds.0.color.0
+                      value: 0040FF
+                    - type: STRING
+                      name: columnsthresholds.0.color.1
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.0.color.2
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.0.color.3
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.0
+                      value: '-4000'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.1
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.2
+                      value: '2300'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.3
+                      value: '3680'
+                    - type: STRING
+                      name: columnsthresholds.1.color.0
+                      value: 0040FF
+                    - type: STRING
+                      name: columnsthresholds.1.color.1
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.1.color.2
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.1.color.3
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.0
+                      value: '-4000'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.1
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.2
+                      value: '2300'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.3
+                      value: '3680'
+                    - type: STRING
+                      name: columnsthresholds.2.color.0
+                      value: 0040FF
+                    - type: STRING
+                      name: columnsthresholds.2.color.1
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.2.color.2
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.2.color.3
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.0
+                      value: '-4000'
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.1
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.2
+                      value: '2300'
+                    - type: STRING
+                      name: columnsthresholds.2.threshold.3
+                      value: '3680'
+                    - type: STRING
+                      name: columnsthresholds.3.color.0
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.3.color.1
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.3.color.2
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.3.threshold.0
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.3.threshold.1
+                      value: '3680'
+                    - type: STRING
+                      name: columnsthresholds.3.threshold.2
+                      value: '10200'
+                    - type: STRING
+                      name: columnsthresholds.4.color.0
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.4.color.1
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.4.color.2
+                      value: 0040FF
+                    - type: STRING
+                      name: columnsthresholds.4.color.3
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.4.threshold.0
+                      value: '-2000'
+                    - type: STRING
+                      name: columnsthresholds.4.threshold.1
+                      value: '-1000'
+                    - type: STRING
+                      name: columnsthresholds.4.threshold.2
+                      value: '-200'
+                    - type: STRING
+                      name: columnsthresholds.4.threshold.3
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.5.color.0
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.5.color.1
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.5.threshold.0
+                      value: '1'
+                    - type: STRING
+                      name: columnsthresholds.5.threshold.1
+                      value: '2'
                     - type: STRING
                       name: reference
                       value: VJHXY
@@ -994,7 +1264,7 @@ zabbix_export:
                   fields:
                     - type: INTEGER
                       name: decimal_places
-                      value: '0'
+                      value: '1'
                     - type: ITEM
                       name: itemid.0
                       value:
@@ -1005,7 +1275,7 @@ zabbix_export:
                       value: '3680'
                     - type: STRING
                       name: min
-                      value: '0'
+                      value: '-2300'
                     - type: INTEGER
                       name: show.0
                       value: '2'
@@ -1020,15 +1290,21 @@ zabbix_export:
                       value: '5'
                     - type: STRING
                       name: thresholds.0.color
-                      value: '008000'
+                      value: 0040FF
                     - type: STRING
                       name: thresholds.0.threshold
-                      value: '0'
+                      value: '-2300'
                     - type: STRING
                       name: thresholds.1.color
-                      value: FFBF00
+                      value: '008000'
                     - type: STRING
                       name: thresholds.1.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FFBF00
+                    - type: STRING
+                      name: thresholds.2.threshold
                       value: '2300'
                     - type: INTEGER
                       name: th_show_arc
@@ -1114,7 +1390,7 @@ zabbix_export:
                   fields:
                     - type: INTEGER
                       name: decimal_places
-                      value: '0'
+                      value: '1'
                     - type: ITEM
                       name: itemid.0
                       value:
@@ -1125,7 +1401,7 @@ zabbix_export:
                       value: '3680'
                     - type: STRING
                       name: min
-                      value: '0'
+                      value: '-2300'
                     - type: INTEGER
                       name: show.0
                       value: '2'
@@ -1140,15 +1416,21 @@ zabbix_export:
                       value: '5'
                     - type: STRING
                       name: thresholds.0.color
-                      value: '008000'
+                      value: 0040FF
                     - type: STRING
                       name: thresholds.0.threshold
-                      value: '0'
+                      value: '-2300'
                     - type: STRING
                       name: thresholds.1.color
-                      value: FFBF00
+                      value: '008000'
                     - type: STRING
                       name: thresholds.1.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FFBF00
+                    - type: STRING
+                      name: thresholds.2.threshold
                       value: '2300'
                     - type: INTEGER
                       name: th_show_arc
@@ -1338,7 +1620,7 @@ zabbix_export:
                   fields:
                     - type: INTEGER
                       name: decimal_places
-                      value: '0'
+                      value: '1'
                     - type: ITEM
                       name: itemid.0
                       value:
@@ -1349,7 +1631,7 @@ zabbix_export:
                       value: '11200'
                     - type: STRING
                       name: min
-                      value: '0'
+                      value: '-3680'
                     - type: INTEGER
                       name: show.0
                       value: '2'
@@ -1364,21 +1646,27 @@ zabbix_export:
                       value: '5'
                     - type: STRING
                       name: thresholds.0.color
-                      value: '008000'
+                      value: 0040FF
                     - type: STRING
                       name: thresholds.0.threshold
-                      value: '0'
+                      value: '-3680'
                     - type: STRING
                       name: thresholds.1.color
-                      value: FFBF00
+                      value: '008000'
                     - type: STRING
                       name: thresholds.1.threshold
-                      value: '7360'
+                      value: '0'
                     - type: STRING
                       name: thresholds.2.color
-                      value: FF0000
+                      value: FFBF00
                     - type: STRING
                       name: thresholds.2.threshold
+                      value: '7360'
+                    - type: STRING
+                      name: thresholds.3.color
+                      value: FF0000
+                    - type: STRING
+                      name: thresholds.3.threshold
                       value: '10000'
                     - type: INTEGER
                       name: th_show_arc
@@ -1389,7 +1677,184 @@ zabbix_export:
             - name: Gas
               widgets:
                 - type: tophosts
+                  name: 'Gas Usage'
+                  width: '15'
+                  fields:
+                    - type: INTEGER
+                      name: columns.0.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.0.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.0.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.decimal_places
+                      value: '2'
+                    - type: INTEGER
+                      name: columns.0.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.0.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.0.item
+                      value: 'Natural Gas Import per Minute in m3/h'
+                    - type: STRING
+                      name: columns.0.name
+                      value: 'Gas Usage Current'
+                    - type: INTEGER
+                      name: columns.1.aggregate_function
+                      value: '0'
+                    - type: STRING
+                      name: columns.1.base_color
+                      value: ''
+                    - type: INTEGER
+                      name: columns.1.data
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.decimal_places
+                      value: '2'
+                    - type: INTEGER
+                      name: columns.1.display
+                      value: '1'
+                    - type: INTEGER
+                      name: columns.1.history
+                      value: '1'
+                    - type: STRING
+                      name: columns.1.item
+                      value: 'Natural Gas Import Today'
+                    - type: STRING
+                      name: columns.1.name
+                      value: 'Gas Usage Tody'
+                    - type: STRING
+                      name: columnsthresholds.0.color.0
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.0.color.1
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.0.color.2
+                      value: FF8000
+                    - type: STRING
+                      name: columnsthresholds.0.color.3
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.0
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.1
+                      value: '1'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.2
+                      value: '3'
+                    - type: STRING
+                      name: columnsthresholds.0.threshold.3
+                      value: '5'
+                    - type: STRING
+                      name: columnsthresholds.1.color.0
+                      value: '008000'
+                    - type: STRING
+                      name: columnsthresholds.1.color.1
+                      value: FFFF00
+                    - type: STRING
+                      name: columnsthresholds.1.color.2
+                      value: FF8000
+                    - type: STRING
+                      name: columnsthresholds.1.color.3
+                      value: FF0000
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.0
+                      value: '0'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.1
+                      value: '3'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.2
+                      value: '6'
+                    - type: STRING
+                      name: columnsthresholds.1.threshold.3
+                      value: '9'
+                    - type: STRING
+                      name: reference
+                      value: XXMTF
+                - type: gauge
+                  name: 'Gas Usage l/min'
+                  'y': '2'
+                  width: '15'
+                  height: '4'
+                  fields:
+                    - type: INTEGER
+                      name: decimal_places
+                      value: '1'
+                    - type: ITEM
+                      name: itemid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        key: homewizard.p1.gas.rate_per_minute
+                    - type: STRING
+                      name: max
+                      value: '100'
+                    - type: STRING
+                      name: min
+                      value: '0'
+                    - type: INTEGER
+                      name: scale_decimal_places
+                      value: '1'
+                    - type: INTEGER
+                      name: show.0
+                      value: '2'
+                    - type: INTEGER
+                      name: show.1
+                      value: '3'
+                    - type: INTEGER
+                      name: show.2
+                      value: '4'
+                    - type: INTEGER
+                      name: show.3
+                      value: '5'
+                    - type: STRING
+                      name: thresholds.0.color
+                      value: 0040FF
+                    - type: STRING
+                      name: thresholds.0.threshold
+                      value: '0'
+                    - type: STRING
+                      name: thresholds.1.color
+                      value: BFFF00
+                    - type: STRING
+                      name: thresholds.1.threshold
+                      value: '50'
+                    - type: STRING
+                      name: thresholds.2.color
+                      value: FF4000
+                    - type: STRING
+                      name: thresholds.2.threshold
+                      value: '80'
+                    - type: INTEGER
+                      name: th_show_arc
+                      value: '1'
+                    - type: INTEGER
+                      name: th_show_labels
+                      value: '1'
+                - type: graph
+                  name: 'Gas Usage'
+                  'y': '6'
+                  width: '45'
+                  height: '5'
+                  fields:
+                    - type: GRAPH
+                      name: graphid.0
+                      value:
+                        host: 'Homewizard P1 Meter'
+                        name: 'Gas usage'
+                    - type: STRING
+                      name: reference
+                      value: XXMHL
+                - type: tophosts
                   name: 'P1 Meter Data'
+                  x: '15'
                   width: '23'
                   fields:
                     - type: INTEGER
@@ -1491,79 +1956,6 @@ zabbix_export:
                     - type: STRING
                       name: reference
                       value: LELWM
-                - type: gauge
-                  name: 'Gas Usage l/min'
-                  'y': '2'
-                  width: '15'
-                  height: '4'
-                  fields:
-                    - type: INTEGER
-                      name: decimal_places
-                      value: '1'
-                    - type: ITEM
-                      name: itemid.0
-                      value:
-                        host: 'Homewizard P1 Meter'
-                        key: homewizard.p1.gas.rate_per_minute
-                    - type: STRING
-                      name: max
-                      value: '100'
-                    - type: STRING
-                      name: min
-                      value: '0'
-                    - type: INTEGER
-                      name: scale_decimal_places
-                      value: '1'
-                    - type: INTEGER
-                      name: show.0
-                      value: '2'
-                    - type: INTEGER
-                      name: show.1
-                      value: '3'
-                    - type: INTEGER
-                      name: show.2
-                      value: '4'
-                    - type: INTEGER
-                      name: show.3
-                      value: '5'
-                    - type: STRING
-                      name: thresholds.0.color
-                      value: 0040FF
-                    - type: STRING
-                      name: thresholds.0.threshold
-                      value: '0'
-                    - type: STRING
-                      name: thresholds.1.color
-                      value: BFFF00
-                    - type: STRING
-                      name: thresholds.1.threshold
-                      value: '50'
-                    - type: STRING
-                      name: thresholds.2.color
-                      value: FF4000
-                    - type: STRING
-                      name: thresholds.2.threshold
-                      value: '80'
-                    - type: INTEGER
-                      name: th_show_arc
-                      value: '1'
-                    - type: INTEGER
-                      name: th_show_labels
-                      value: '1'
-                - type: graph
-                  name: 'Gas Usage'
-                  'y': '6'
-                  width: '45'
-                  height: '5'
-                  fields:
-                    - type: GRAPH
-                      name: graphid.0
-                      value:
-                        host: 'Homewizard P1 Meter'
-                        name: 'Gas usage'
-                    - type: STRING
-                      name: reference
-                      value: XXMHL
                 - type: gauge
                   name: 'Gas Usage m3/h'
                   x: '15'
